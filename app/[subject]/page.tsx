@@ -1,6 +1,10 @@
 import { ThemeSwitch } from "@/components/ThemeSwitch";
+import clsx from "clsx";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import quizData from "@/app/data.json";
+import Quiz from "@/components/Quiz";
+import { subjectBg } from "@/lib/subjects";
 
 const subjects = ["HTML", "CSS", "JavaScript", "Accessibility"];
 
@@ -19,44 +23,26 @@ export default async function Page({
 }) {
   const { subject } = await params;
 
-  if (!subjects.includes(subject)) {
+  const subjectQuiz = quizData.quizzes.find((q) => q.title === subject);
+
+  if (!subjectQuiz) {
     notFound();
   } else
     return (
       <div>
         <div className="flex justify-between items-center md:py-5">
           <div className="flex gap-5 items-center">
-            <div
-              className="rounded-lg"
-              style={{
-                backgroundColor:
-                  subject === "HTML"
-                    ? "#fff1e9"
-                    : subject === "CSS"
-                      ? "#e0fdef"
-                      : subject === "JavaScript"
-                        ? "#ebf0ff"
-                        : "#f6e7ff",
-              }}
-            >
+            <div className={clsx("rounded-lg", subjectBg[subject])}>
               <Image
-                className="p-1 w-8 h-8"
-                src={
-                  subject === "HTML"
-                    ? "/assets/images/icon-html.svg"
-                    : subject === "CSS"
-                      ? "/assets/images/icon-css.svg"
-                      : subject === "JavaScript"
-                        ? "/assets/images/icon-js.svg"
-                        : "/assets/images/icon-accessibility.svg"
-                }
+                className="p-1 w-8 h-8 md:w-12 md:h-12"
+                src={subjectQuiz.icon}
                 alt="Light mode"
                 width={60}
                 height={60}
               />
             </div>
 
-            <p className="font-bold text-xl mdLtext-3xl">{subject}</p>
+            <p className="font-bold text-xl md:text-3xl">{subject}</p>
           </div>
           <div className="flex gap-2">
             <Image
@@ -90,7 +76,7 @@ export default async function Page({
             />
           </div>
         </div>
-        <Quiz subject={subject} />
+        <Quiz quiz={subjectQuiz} />
       </div>
     );
 }

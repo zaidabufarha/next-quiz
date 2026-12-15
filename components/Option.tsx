@@ -1,4 +1,5 @@
 "use client";
+import clsx from "clsx";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -10,6 +11,9 @@ type Props = {
       onClick: () => void;
       href?: never;
       letter: string;
+      selected: boolean;
+      right: boolean;
+      wrong: boolean;
       img?: never;
       color?: never;
     }
@@ -19,6 +23,9 @@ type Props = {
       img: string;
       letter?: never;
       onClick?: never;
+      selected?: never;
+      right?: never;
+      wrong?: never;
     }
 );
 
@@ -36,11 +43,29 @@ export default function Option(props: Props) {
           />
         </div>
       ) : (
-        <div className="p-1 w-10 h-10 flex items-center justify-center rounded-lg bg-[#f4f6fa] ">
-          <p className="text-lg font-bold  text-[#313e51]!">{props.letter}</p>
+        <div
+          className={clsx(
+            "p-1 w-10 h-10 flex items-center justify-center rounded-lg",
+            props.right
+              ? "bg-green-600"
+              : props.wrong
+                ? "bg-red-600"
+                : props.selected
+                  ? "bg-[#9810fa]"
+                  : "bg-[#f4f6fa]",
+          )}
+        >
+          <p
+            className={clsx(
+              "text-lg font-bold  ",
+              props.selected ? "text-[#ffffff]" : "text-[#313e51]",
+            )}
+          >
+            {props.letter}
+          </p>
         </div>
       )}
-      <p className="font-bold text-xl">{props.text}</p>
+      <p className="font-bold text-md">{props.text}</p>
     </div>
   );
   return props.href ? (
@@ -51,12 +76,25 @@ export default function Option(props: Props) {
       {inner}
     </Link>
   ) : (
-    <button
-      type="button"
-      onClick={props.onClick}
-      className="w-full bg-white p-4 rounded-lg dark:bg-[#3b4d66] border-blue-600/40 border hover:border-purple-600"
+    <div
+      className={clsx(
+        "rounded-lg transition-all border",
+        props.right
+          ? "border-green-600"
+          : props.wrong
+            ? "border-red-600"
+            : props.selected
+              ? "border-[#9810fa]"
+              : "border-transparent",
+      )}
     >
-      {inner}
-    </button>
+      <button
+        type="button"
+        onClick={props.onClick}
+        className="w-full flex-1 bg-white p-4 rounded-lg dark:bg-[#3b4d66] border-blue-600/10 border hover:border-purple-600"
+      >
+        {inner}
+      </button>
+    </div>
   );
 }
