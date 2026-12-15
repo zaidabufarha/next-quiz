@@ -46,7 +46,7 @@ export default function Option(props: Props) {
   return props.href ? (
     <Link
       href={props.href}
-      className="block bg-white p-4 rounded-lg dark:bg-[#3b4d66] border-blue-600/40 border "
+      className="block bg-white p-4 rounded-lg dark:bg-[#3b4d66] border-blue-600/40 border hover:border-purple-600  "
     >
       {inner}
     </Link>
@@ -54,7 +54,7 @@ export default function Option(props: Props) {
     <button
       type="button"
       onClick={props.onClick}
-      className="w-full bg-white p-4 rounded-lg dark:bg-[#3b4d66] border-blue-600/40 border"
+      className="w-full bg-white p-4 rounded-lg dark:bg-[#3b4d66] border-blue-600/40 border hover:border-purple-600"
     >
       {inner}
     </button>
