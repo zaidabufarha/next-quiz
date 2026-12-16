@@ -42,39 +42,10 @@ export default async function Page({
               />
             </div>
 
-            <p className="font-bold text-xl md:text-3xl">{subject}</p>
+            <p className="font-bold text-xl lg:text-3xl">{subject}</p>
           </div>
-          <div className="flex gap-2">
-            <Image
-              className="inline dark:hidden"
-              src="/assets/images/icon-sun-dark.svg"
-              alt="Light mode"
-              width={25}
-              height={25}
-            />
-            <Image
-              className="hidden dark:inline"
-              src="/assets/images/icon-sun-light.svg"
-              alt="Light mode"
-              width={25}
-              height={25}
-            />
-            <ThemeSwitch />
-            <Image
-              className="inline dark:hidden"
-              src="/assets/images/icon-moon-dark.svg"
-              alt="Light mode"
-              width={25}
-              height={25}
-            />
-            <Image
-              className="hidden dark:inline"
-              src="/assets/images/icon-moon-light.svg"
-              alt="Light mode"
-              width={25}
-              height={25}
-            />
-          </div>
+
+          <ThemeSwitch />
         </div>
         <Quiz quiz={subjectQuiz} />
       </div>
