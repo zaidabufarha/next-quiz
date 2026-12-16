@@ -38,7 +38,7 @@ export default function Option(props: Props) {
             <Image
               className="p-1"
               src={props.img}
-              alt="Light mode"
+              alt={props.text}
               width={40}
               height={40}
             />
@@ -72,8 +72,8 @@ export default function Option(props: Props) {
         alt={props.right ? "Correct" : "Incorrect"}
         src={
           props.right
-            ? "./assets/images/icon-correct.svg"
-            : "./assets/images/icon-incorrect.svg"
+            ? "/assets/images/icon-correct.svg"
+            : "/assets/images/icon-incorrect.svg"
         }
         width={40}
         height={40}

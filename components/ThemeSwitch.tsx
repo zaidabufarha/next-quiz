@@ -10,7 +10,7 @@ export function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
 
   //effects run after rendering, so I can make sure there is a theme to resolve by then. claude trick
-  useEffect(() => setMounted(true));
+  useEffect(() => setMounted(true), []);
 
   return (
     <div className="flex gap-2">
@@ -36,14 +36,14 @@ export function ThemeSwitch() {
       <Image
         className="inline dark:hidden"
         src="/assets/images/icon-moon-dark.svg"
-        alt="Light mode"
+        alt="Dark mode"
         width={25}
         height={25}
       />
       <Image
         className="hidden dark:inline"
         src="/assets/images/icon-moon-light.svg"
-        alt="Light mode"
+        alt="Dark mode"
         width={25}
         height={25}
       />

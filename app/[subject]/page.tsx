@@ -27,27 +27,27 @@ export default async function Page({
 
   if (!subjectQuiz) {
     notFound();
-  } else
-    return (
-      <div>
-        <div className="flex justify-between items-center md:py-5">
-          <div className="flex gap-5 items-center">
-            <div className={clsx("rounded-lg", subjectBg[subject])}>
-              <Image
-                className="p-1 w-8 h-8 md:w-12 md:h-12"
-                src={subjectQuiz.icon}
-                alt="Light mode"
-                width={60}
-                height={60}
-              />
-            </div>
-
-            <p className="font-bold text-xl lg:text-3xl">{subject}</p>
+  }
+  return (
+    <div>
+      <div className="flex justify-between items-center md:py-5">
+        <div className="flex gap-5 items-center">
+          <div className={clsx("rounded-lg", subjectBg[subject])}>
+            <Image
+              className="p-1 w-8 h-8 md:w-12 md:h-12"
+              src={subjectQuiz.icon}
+              alt={`${subjectQuiz.title} icon`}
+              width={60}
+              height={60}
+            />
           </div>
 
-          <ThemeSwitch />
+          <p className="font-bold text-xl lg:text-3xl">{subject}</p>
         </div>
-        <Quiz quiz={subjectQuiz} />
+
+        <ThemeSwitch />
       </div>
-    );
+      <Quiz quiz={subjectQuiz} />
+    </div>
+  );
 }
